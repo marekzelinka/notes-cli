@@ -1,7 +1,7 @@
 from pathlib import Path
 from typing import Annotated
 
-from typer import Option, Typer
+from typer import Exit, Option, Typer
 
 from config import CONFIG_PATH, DEFAULT_NOTES_DIR, load_config, save_config
 
@@ -26,7 +26,7 @@ def show():
     """Show the current configuration."""
     if not CONFIG_PATH.is_file():
         print("No configuration found.")
-        return
+        raise Exit(1)
 
     config = load_config()
     print(f"Notes directory: {config.get('notes_dir', DEFAULT_NOTES_DIR)}")

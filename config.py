@@ -23,6 +23,7 @@ def load_config(config_path: Path = CONFIG_PATH):
 def save_config(config: dict[str, Any]):
     if not APP_DIR.exists():
         APP_DIR.mkdir(parents=True, exist_ok=True)
+        # (APP_DIR / "notes").mkdir(parents=True, exist_ok=True)
 
     with open(CONFIG_PATH, "w") as file:
         json.dump(config, file, indent=4)

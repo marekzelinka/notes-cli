@@ -1,11 +1,36 @@
-from typer import Typer
+import json
+from datetime import datetime
+from pathlib import Path
+from typing import Annotated
+
+from typer import Argument, Context, Exit, Option, Typer
 
 app = Typer()
 
 
 @app.command()
-def create():
+def create(
+    ctx: Context,
+    title: Annotated[str, Argument()],
+    content: Annotated[str, Option(prompt=True, help="Content of the note")],
+    tags: Annotated[str, Option(help="Comma separated list of tags")],
+):
     """Create a new note."""
+    notes_dir = Path(ctx.obj["notes_dir"])
+    note_name = f"{title}.txt"
+    if (notes_dir / note_name).exists():
+        print(f"Note with title {repr(title)} already exists.")
+        raise Exit(1)
+
+    note_data = {
+        "content": content,
+        "tags": tags.split(",") if tags else [],
+        "created_at": datetime.now().isoformat(),
+    }
+    with open(notes_dir / note_name, "a+") as file:
+        json.dump(note_data, file)
+
+    print(f"Note {repr(title)} created.")
 
 
 @app.command()
