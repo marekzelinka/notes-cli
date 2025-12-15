@@ -5,14 +5,14 @@ from typer import Context, Exit, Option, Typer
 
 import notes
 import settings
-from config import DEFAULT_NOTES_DIR, VERSION, load_config
+from config import APP_NAME, APP_VERSION, DEFAULT_NOTES_DIR, load_config
 
 app = Typer()
 
 
 def version_callback(value: bool):
     if value:
-        print(f"My Notes CLI Version: {VERSION}")
+        print(f"{APP_NAME} version {APP_VERSION}")
 
         raise Exit()
 
@@ -27,7 +27,8 @@ def main(
     """A simple note-taking application."""
     config = load_config()
 
-    notes_dir = config.get("notes_dir", DEFAULT_NOTES_DIR)
+    notes_dir = Path(config.get("notes_dir", DEFAULT_NOTES_DIR))
+    notes_dir.mkdir(parents=True, exist_ok=True)
 
     ctx.ensure_object(dict)
     ctx.obj["config"] = config
