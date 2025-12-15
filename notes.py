@@ -34,8 +34,22 @@ def create(
 
 
 @app.command()
-def read():
+def read(ctx: Context, title: Annotated[str, Argument()]):
     """Read the note."""
+    notes_dir = Path(ctx.obj["notes_dir"])
+    note_name = f"{title}.txt"
+    if not (notes_dir / note_name).exists():
+        print(f"Note with title {repr(title)} does not exist.")
+        raise Exit(1)
+
+    with open(notes_dir / note_name, "r") as file:
+        note_data = json.load(file)
+
+    print(f"Title: {title}")
+    print(f"Tags: {', '.join(note_data['tags'])}")
+    print(f"Created at: {note_data['created_at']}")
+    print("Content:")
+    print(note_data["content"])
 
 
 @app.command()
