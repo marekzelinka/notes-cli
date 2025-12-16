@@ -3,8 +3,7 @@ from typing import Annotated
 
 from typer import Context, Exit, Option, Typer
 
-from .config import config_app
-from .crud import crud_app
+from . import bulk_crud, config, crud
 from .settings import APP_NAME, APP_VERSION, DEFAULT_NOTES_DIR, load_settings
 
 app = Typer()
@@ -18,7 +17,7 @@ def version_callback(value: bool):
 
 
 @app.callback()
-def callback(
+def cli(
     ctx: Context,
     version: Annotated[
         bool | None, Option("--version", callback=version_callback)
@@ -35,5 +34,6 @@ def callback(
     ctx.obj["notes_dir"] = Path(notes_dir)
 
 
-app.add_typer(crud_app)
-app.add_typer(config_app, name="config")
+app.add_typer(crud.app)
+app.add_typer(bulk_crud.app, name="bulk")
+app.add_typer(config.app, name="config")

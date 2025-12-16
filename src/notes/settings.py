@@ -8,7 +8,7 @@ APP_NAME = "notes"
 APP_VERSION = "0.1.0"
 APP_DIR = Path(get_app_dir(APP_NAME))
 SETTINGS_PATH = APP_DIR / "config.json"
-DEFAULT_NOTES_DIR = APP_DIR / "notes"
+DEFAULT_NOTES_DIR = APP_DIR / "entries"
 
 
 def load_settings(settings_path: Path = SETTINGS_PATH):

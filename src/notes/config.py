@@ -3,22 +3,22 @@ from typing import Annotated
 
 from typer import Exit, Option, Typer
 
-from notes.settings import (
+from .settings import (
     DEFAULT_NOTES_DIR,
     SETTINGS_PATH,
     load_settings,
     save_settings,
 )
 
-config_app = Typer()
+app = Typer()
 
 
-@config_app.callback()
+@app.callback()
 def config():
     """Configuration options."""
 
 
-@config_app.command()
+@app.command()
 def create():
     """Create a new configuration."""
     settings = load_settings()
@@ -26,7 +26,7 @@ def create():
     print("Configuration created.")
 
 
-@config_app.command()
+@app.command()
 def show():
     """Show the current configuration."""
     if not SETTINGS_PATH.is_file():
@@ -37,7 +37,7 @@ def show():
     print(f"Notes directory: {settings.get('notes_dir', DEFAULT_NOTES_DIR)}")
 
 
-@config_app.command()
+@app.command()
 def update(notes_dir: Annotated[Path, Option("--notes-directory", "-n", exists=True)]):
     """Setup the notes directory."""
     settings = load_settings()
