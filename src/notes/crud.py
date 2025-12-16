@@ -19,6 +19,7 @@ def create(
     """Create a new note."""
     notes_dir = Path(ctx.obj["notes_dir"])
     note_name = f"{title}.txt"
+
     if (notes_dir / note_name).exists():
         print(f"Note with title {repr(title)} already exists.")
         raise Exit(1)
@@ -28,6 +29,7 @@ def create(
         "tags": tags.split(",") if tags else [],
         "created_at": datetime.now().isoformat(),
     }
+
     with open(notes_dir / note_name, "a+") as f:
         json.dump(note_data, f)
 
@@ -39,6 +41,7 @@ def read(ctx: Context, title: Annotated[str, Argument()]):
     """Read the note."""
     notes_dir = Path(ctx.obj["notes_dir"])
     note_name = f"{title}.txt"
+
     if not (notes_dir / note_name).exists():
         print(f"Note with title {repr(title)} does not exist.")
         raise Exit(1)
@@ -68,12 +71,14 @@ def update(
     """Update the note."""
     notes_dir = Path(ctx.obj["notes_dir"])
     note_name = f"{title}.txt"
+
     if not (notes_dir / note_name).exists():
         print(f"Note with title {repr(title)} does not exist.")
         raise Exit(1)
 
     with open(notes_dir / note_name, "r") as f:
         note_data = json.load(f)
+
     if content:
         note_data["content"] = content
     if tags:
@@ -92,6 +97,7 @@ def delete(
     """Delete the note."""
     notes_dir = Path(ctx.obj["notes_dir"])
     note_name = f"{title}.txt"
+
     if not (notes_dir / note_name).exists():
         print(f"Note with title {repr(title)} does not exist.")
         raise Exit(1)
@@ -114,13 +120,17 @@ def show(
     for note in notes:
         with open(notes_dir / note, "r") as f:
             note_data = json.load(f)
+
         if tag and tag not in note_data["tags"]:
             continue
+
         if keyword and keyword not in note_data["content"]:
             continue
+
         results.append(note.replace(".txt", ""))
 
     print("Notes:")
+
     if not results:
         print("no notes")
     else:

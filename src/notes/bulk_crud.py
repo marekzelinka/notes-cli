@@ -15,6 +15,27 @@ def bulk_crud():
     """Bulk operations on notes."""
 
 
+@app.command()
+def delete(
+    ctx: Context,
+    pattern: Annotated[str, Argument()],
+):
+    """Delete notes that follows a pattern."""
+    notes_dir = ctx.obj["notes_directory"]
+    files = glob.glob(pattern)
+
+    for file_path in files:
+        title = Path(file_path).stem
+        note_name = f"{title}.txt"
+
+        if not (notes_dir / note_name).exists():
+            print(f"Note with title {repr(title)} does not exist. Skipping.")
+            continue
+
+        (notes_dir / note_name).unlink()
+        print(f"Note {repr(title)} deleted.")
+
+
 def snakecase(string: str) -> str:
     string = re.sub(r"(?<!^)(?=[A-Z])", "_", string)
     string = string.replace("-", "_")
@@ -63,11 +84,11 @@ def rename(
 
     print(files)
     for file_path in files:
-        file_name = Path(file_path).stem
-        note_name = f"{file_name}.txt"
+        title = Path(file_path).stem
+        note_name = f"{title}.txt"
 
         transform = NAMING_CONVENTIONS[naming_convention]
-        new_name = transform(file_name) + ".txt"
+        new_name = transform(title) + ".txt"
 
         os.rename(notes_dir / note_name, notes_dir / new_name)
-        print(f"Note {repr(file_name + '.txt')} renamed to {repr(new_name)}.")
+        print(f"Note {repr(title + '.txt')} renamed to {repr(new_name)}.")
