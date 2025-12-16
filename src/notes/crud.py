@@ -6,10 +6,10 @@ from typing import Annotated
 
 from typer import Argument, Context, Exit, Option, Typer
 
-app = Typer()
+crud_app = Typer()
 
 
-@app.command()
+@crud_app.command()
 def create(
     ctx: Context,
     title: Annotated[str, Argument()],
@@ -34,7 +34,7 @@ def create(
     print(f"Note {repr(title)} created.")
 
 
-@app.command()
+@crud_app.command()
 def read(ctx: Context, title: Annotated[str, Argument()]):
     """Read the note."""
     notes_dir = Path(ctx.obj["notes_dir"])
@@ -53,7 +53,7 @@ def read(ctx: Context, title: Annotated[str, Argument()]):
     print(note_data["content"])
 
 
-@app.command()
+@crud_app.command()
 def update(
     ctx: Context,
     title: Annotated[str, Argument()],
@@ -84,7 +84,7 @@ def update(
     print(f"Note {repr(title)} updated.")
 
 
-@app.command()
+@crud_app.command()
 def delete(
     ctx: Context,
     title: Annotated[str, Argument()],
@@ -100,7 +100,7 @@ def delete(
     print(f"Note {repr(title)} deleted.")
 
 
-@app.command()
+@crud_app.command()
 def show(
     ctx: Context,
     tag: Annotated[str | None, Option(help="Filter notes by tag")] = None,

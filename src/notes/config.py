@@ -3,40 +3,45 @@ from typing import Annotated
 
 from typer import Exit, Option, Typer
 
-from config import CONFIG_PATH, DEFAULT_NOTES_DIR, load_config, save_config
+from notes.settings import (
+    DEFAULT_NOTES_DIR,
+    SETTINGS_PATH,
+    load_settings,
+    save_settings,
+)
 
-app = Typer()
+config_app = Typer()
 
 
-@app.callback()
+@config_app.callback()
 def config():
     """Configuration options."""
 
 
-@app.command()
+@config_app.command()
 def create():
     """Create a new configuration."""
-    config = load_config()
-    save_config(config)
+    settings = load_settings()
+    save_settings(settings)
     print("Configuration created.")
 
 
-@app.command()
+@config_app.command()
 def show():
     """Show the current configuration."""
-    if not CONFIG_PATH.is_file():
+    if not SETTINGS_PATH.is_file():
         print("No configuration found.")
         raise Exit(1)
 
-    config = load_config()
-    print(f"Notes directory: {config.get('notes_dir', DEFAULT_NOTES_DIR)}")
+    settings = load_settings()
+    print(f"Notes directory: {settings.get('notes_dir', DEFAULT_NOTES_DIR)}")
 
 
-@app.command()
+@config_app.command()
 def update(notes_dir: Annotated[Path, Option("--notes-directory", "-n", exists=True)]):
     """Setup the notes directory."""
-    config = load_config()
-    config["notes_dir"] = notes_dir
+    settings = load_settings()
+    settings["notes_dir"] = notes_dir
 
-    save_config(config)
+    save_settings(settings)
     print(f"Notes directory set to: {repr(notes_dir)}")

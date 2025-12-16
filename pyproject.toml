@@ -1,12 +1,22 @@
 [project]
-name = "notes-cli"
+name = "notes"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
+authors = [
+    { name = "Marek Zelinka", email = "mzelinka17@gmail.com" }
+]
 requires-python = ">=3.14"
 dependencies = [
     "typer>=0.20.0",
 ]
+
+[project.scripts]
+notes = "notes:main"
+
+[build-system]
+requires = ["uv_build>=0.9.17,<0.10.0"]
+build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
