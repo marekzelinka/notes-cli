@@ -3,13 +3,13 @@ from typing import Annotated
 
 from typer import Context, Exit, Option, Typer
 
-from . import bulk_crud, config, crud
-from .settings import APP_NAME, APP_VERSION, DEFAULT_NOTES_DIR, load_settings
+from notes import bulk_crud, config, crud
+from notes.settings import APP_NAME, APP_VERSION, DEFAULT_NOTES_DIR, load_settings
 
 app = Typer()
 
 
-def version_callback(value: bool):
+def version_callback(value: bool) -> None:
     if value:
         print(f"{APP_NAME} version {APP_VERSION}")
 
@@ -22,7 +22,7 @@ def cli(
     version: Annotated[
         bool | None, Option("--version", callback=version_callback)
     ] = None,
-):
+) -> None:
     """A simple note-taking application."""
     settings = load_settings()
 

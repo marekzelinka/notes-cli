@@ -1,9 +1,10 @@
 import glob
 import os
 import re
+from collections.abc import Callable
 from enum import StrEnum, auto
 from pathlib import Path
-from typing import Annotated, Callable
+from typing import Annotated
 
 from typer import Argument, Context, Typer
 
@@ -11,7 +12,7 @@ app = Typer()
 
 
 @app.callback()
-def bulk_crud():
+def bulk_crud() -> None:
     """Bulk operations on notes."""
 
 
@@ -19,7 +20,7 @@ def bulk_crud():
 def delete(
     ctx: Context,
     pattern: Annotated[str, Argument()],
-):
+) -> None:
     """Delete notes that follows a pattern."""
     notes_dir = ctx.obj["notes_directory"]
     files = glob.glob(pattern)
@@ -27,19 +28,20 @@ def delete(
     for file_path in files:
         title = Path(file_path).stem
         note_name = f"{title}.txt"
-
         if not (notes_dir / note_name).exists():
-            print(f"Note with title {repr(title)} does not exist. Skipping.")
+            print(f"Note with title {title!r} does not exist. Skipping.")
             continue
 
         (notes_dir / note_name).unlink()
-        print(f"Note {repr(title)} deleted.")
+
+        print(f"Note {title!r} deleted.")
 
 
 def snakecase(string: str) -> str:
     string = re.sub(r"(?<!^)(?=[A-Z])", "_", string)
     string = string.replace("-", "_")
     string = string.replace(" ", "_")
+
     return string.lower()
 
 
@@ -50,7 +52,7 @@ def kebabcase(string: str) -> str:
     return string.lower()
 
 
-def camelcase(string: str):
+def camelcase(string: str) -> str:
     words = re.split("_|-", string)
     return words[0].lower() + "".join(word.title() for word in words[1:])
 
@@ -75,7 +77,7 @@ def rename(
     naming_convention: Annotated[
         NamingConventions, Argument()
     ] = NamingConventions.SNAKECASE,
-):
+) -> None:
     """Rename notes to a naming convention."""
     notes_dir = Path(ctx.obj["notes_dir"])
 
@@ -83,6 +85,7 @@ def rename(
     files = glob.glob(path)
 
     print(files)
+
     for file_path in files:
         title = Path(file_path).stem
         note_name = f"{title}.txt"
@@ -91,4 +94,5 @@ def rename(
         new_name = transform(title) + ".txt"
 
         os.rename(notes_dir / note_name, notes_dir / new_name)
-        print(f"Note {repr(title + '.txt')} renamed to {repr(new_name)}.")
+
+        print(f"Note {title + '.txt'!r} renamed to {new_name!r}.")

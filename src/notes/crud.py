@@ -15,13 +15,12 @@ def create(
     title: Annotated[str, Argument()],
     content: Annotated[str, Option(prompt=True, help="Content of the note")],
     tags: Annotated[str | None, Option(help="Comma separated list of tags")] = None,
-):
+) -> None:
     """Create a new note."""
     notes_dir = Path(ctx.obj["notes_dir"])
     note_name = f"{title}.txt"
-
     if (notes_dir / note_name).exists():
-        print(f"Note with title {repr(title)} already exists.")
+        print(f"Note with title {title!r} already exists.")
         raise Exit(1)
 
     note_data = {
@@ -33,20 +32,19 @@ def create(
     with open(notes_dir / note_name, "a+") as f:
         json.dump(note_data, f)
 
-    print(f"Note {repr(title)} created.")
+    print(f"Note {title!r} created.")
 
 
 @app.command()
-def read(ctx: Context, title: Annotated[str, Argument()]):
+def read(ctx: Context, title: Annotated[str, Argument()]) -> None:
     """Read the note."""
     notes_dir = Path(ctx.obj["notes_dir"])
     note_name = f"{title}.txt"
-
     if not (notes_dir / note_name).exists():
-        print(f"Note with title {repr(title)} does not exist.")
+        print(f"Note with title {title!r} does not exist.")
         raise Exit(1)
 
-    with open(notes_dir / note_name, "r") as f:
+    with open(notes_dir / note_name) as f:
         note_data = json.load(f)
 
     print(f"Title: {title}")
@@ -67,16 +65,15 @@ def update(
             help="Comma separated list of tags",
         ),
     ] = None,
-):
+) -> None:
     """Update the note."""
     notes_dir = Path(ctx.obj["notes_dir"])
     note_name = f"{title}.txt"
-
     if not (notes_dir / note_name).exists():
-        print(f"Note with title {repr(title)} does not exist.")
+        print(f"Note with title {title!r} does not exist.")
         raise Exit(1)
 
-    with open(notes_dir / note_name, "r") as f:
+    with open(notes_dir / note_name) as f:
         note_data = json.load(f)
 
     if content:
@@ -86,24 +83,27 @@ def update(
 
     with open(notes_dir / note_name, "w+") as f:
         json.dump(note_data, f)
-    print(f"Note {repr(title)} updated.")
+
+    print(f"Note {title!r} updated.")
 
 
 @app.command()
 def delete(
     ctx: Context,
     title: Annotated[str, Argument()],
-):
+) -> None:
     """Delete the note."""
     notes_dir = Path(ctx.obj["notes_dir"])
     note_name = f"{title}.txt"
 
     if not (notes_dir / note_name).exists():
-        print(f"Note with title {repr(title)} does not exist.")
+        print(f"Note with title {title!r} does not exist.")
+
         raise Exit(1)
 
     os.remove(notes_dir / note_name)
-    print(f"Note {repr(title)} deleted.")
+
+    print(f"Note {title!r} deleted.")
 
 
 @app.command()
@@ -111,14 +111,14 @@ def show(
     ctx: Context,
     tag: Annotated[str | None, Option(help="Filter notes by tag")] = None,
     keyword: Annotated[str | None, Option(help="Search notes by keyword")] = None,
-):
+) -> None:
     """Show notes."""
     notes_dir = Path(ctx.obj["notes_dir"])
     notes: list[str] = [note for note in os.listdir(notes_dir) if note.endswith(".txt")]
     results: list[str] = []
 
     for note in notes:
-        with open(notes_dir / note, "r") as f:
+        with open(notes_dir / note) as f:
             note_data = json.load(f)
 
         if tag and tag not in note_data["tags"]:
