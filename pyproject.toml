@@ -1,5 +1,5 @@
 [project]
-name = "notes"
+name = "note-cli"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -12,7 +12,8 @@ dependencies = [
 ]
 
 [project.scripts]
-notes = "notes:main"
+n = "note_cli:main"
+notes = "note_cli:main"
 
 [build-system]
 requires = ["uv_build>=0.9.17,<0.10.0"]

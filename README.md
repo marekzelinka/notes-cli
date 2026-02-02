@@ -12,6 +12,8 @@ A simple, but effective Notes CLI, that allows user to take notes on the go.
 
 ```sh
 $ notes [OPTIONS] COMMAND [ARGS]...
+# or
+$ n [OPTIONS] COMMAND [ARGS]...
 ```
 
 **Options**:
@@ -46,6 +48,7 @@ This project uses the modern `pyproject.toml` standard for dependency management
 
     ```sh
     notes show
+    # also available as `n show`
     ```
 
 ## Tech Stack

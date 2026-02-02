@@ -3,7 +3,7 @@ from typing import Annotated
 
 from typer import Exit, Option, Typer
 
-from notes.settings import (
+from note_cli.settings import (
     DEFAULT_NOTES_DIR,
     SETTINGS_PATH,
     load_settings,

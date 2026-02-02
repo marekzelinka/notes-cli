@@ -3,8 +3,8 @@ from typing import Annotated
 
 from typer import Context, Exit, Option, Typer
 
-from notes import bulk_crud, config, crud
-from notes.settings import APP_NAME, APP_VERSION, DEFAULT_NOTES_DIR, load_settings
+from note_cli import bulk_crud, config, crud
+from note_cli.settings import APP_NAME, APP_VERSION, DEFAULT_NOTES_DIR, load_settings
 
 app = Typer()
 
